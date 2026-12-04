@@ -313,6 +313,8 @@ iPhone風のフォルダ管理はMVPでは「お気に入り（ブックマー�
 
 ## 11. 画面遷移図
 
+![画面遷移図](./README_images/Screen_transition.jpg)
+
 ---
 
 ## 12. ER図

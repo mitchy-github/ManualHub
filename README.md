@@ -313,6 +313,8 @@ iPhone風のフォルダ管理はMVPでは「お気に入り（ブックマー�
 
 ## 11. 画面遷移図
 
+Figma：<https://www.figma.com/design/kRXUUppvSP5DTDL3zoGwhj/%E7%94%BB%E9%9D%A2%E8%A3%BD%E5%9B%B3?node-id=0-1&t=FhfrzaN9o2oKEbPf-1>
+
 ---
 
 ## 12. ER図

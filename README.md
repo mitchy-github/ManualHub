@@ -319,4 +319,98 @@ Figma：<https://www.figma.com/design/kRXUUppvSP5DTDL3zoGwhj/%E7%94%BB%E9%9D%A2%
 
 ## 12. ER図
 
+```mermaid
+erDiagram
+  stores ||--o{ users : "所属スタッフ"
+  stores ||--o{ categories : "店舗カテゴリ"
+  stores ||--o{ tags : "店舗固有タグ"
+  stores ||--o{ posts : "店舗投稿"
+  users |o--o{ posts : "作成(退会時null可)"
+  categories ||--o{ posts : "分類"
+  posts ||--o{ post_tags : "タグ付け"
+  tags ||--o{ post_tags : "紐付け"
+  users ||--o{ reads : "既読"
+  posts ||--o{ reads : "既読履歴"
+  users ||--o{ bookmarks : "お気に入り"
+  posts ||--o{ bookmarks : "お気に入り登録"
+
+  stores {
+    bigint id PK "AUTO_INCREMENT"
+    varchar name "NOT NULL / 店舗名"
+    varchar invite_code UK "NOT NULL / スタッフ招待コード"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  users {
+    bigint id PK "AUTO_INCREMENT"
+    bigint store_id FK "NOT NULL / 店舗ID"
+    varchar name "NOT NULL / 表示名"
+    varchar email UK "NOT NULL / メールアドレス"
+    varchar encrypted_password "NOT NULL"
+    varchar reset_password_token UK "パスワード再設定トークン"
+    datetime reset_password_sent_at "トークン送信日時"
+    datetime remember_created_at "ログイン保持日時"
+    integer role "NOT NULL, DEFAULT:0 / 0:スタッフ, 1:店長(管理者)"
+    boolean is_active "NOT NULL, DEFAULT:true / true:有効, false:利用停止"
+    boolean is_guest "NOT NULL, DEFAULT:false / ゲストログイン判定"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  categories {
+    bigint id PK "AUTO_INCREMENT"
+    bigint store_id FK "NOT NULL / 店舗ID / 複合UK(store_id, name)"
+    varchar name "NOT NULL / カテゴリー名 / 複合UK(store_id, name)"
+    boolean is_default "NOT NULL, DEFAULT:false / 初期カテゴリー判定(削除不可)"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  tags {
+    bigint id PK "AUTO_INCREMENT"
+    bigint store_id FK "NOT NULL / 店舗ID / 複合UK(store_id, name)"
+    varchar name "NOT NULL / ハッシュタグ名 / 複合UK(store_id, name)"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  posts {
+    bigint id PK "AUTO_INCREMENT"
+    bigint store_id FK "NOT NULL / 店舗ID"
+    bigint user_id FK "NULL許容 / 作成者ID(退会時nullifyで店舗資産として保持)"
+    bigint category_id FK "NOT NULL / カテゴリーID"
+    varchar title "NOT NULL / タイトル"
+    text body "NOT NULL / 本文"
+    integer status "NOT NULL, DEFAULT:0 / 0:スタッフ共有, 1:公式"
+    integer visibility "NOT NULL, DEFAULT:0 / 0:店舗全体に公開, 1:自分用メモ"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  post_tags {
+    bigint id PK "AUTO_INCREMENT"
+    bigint post_id FK "NOT NULL / 複合UK(post_id, tag_id)"
+    bigint tag_id FK "NOT NULL / 複合UK(post_id, tag_id)"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  reads {
+    bigint id PK "AUTO_INCREMENT"
+    bigint user_id FK "NOT NULL / 複合UK(user_id, post_id)"
+    bigint post_id FK "NOT NULL / 複合UK(user_id, post_id)"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+
+  bookmarks {
+    bigint id PK "AUTO_INCREMENT"
+    bigint user_id FK "NOT NULL / 複合UK(user_id, post_id)"
+    bigint post_id FK "NOT NULL / 複合UK(user_id, post_id)"
+    datetime created_at "NOT NULL"
+    datetime updated_at "NOT NULL"
+  }
+```
+
 ---
